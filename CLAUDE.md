@@ -21,12 +21,11 @@ There is no test framework or test script set up.
 ## Architecture
 
 - Plain JavaScript (JSX) on React 19 + Vite 7. No TypeScript, router, state library, or backend.
-- `src/main.jsx` mounts `<App />` in `StrictMode`. The whole app lives in a single component, `src/App.jsx`: seed data, form state, filters, derived totals, and all markup.
-- State is held only in `useState`, in memory, so added transactions are lost on reload. Totals (income/expenses/balance) and the filtered list are computed on every render from the `transactions` array.
+- `src/main.jsx` mounts `<App />` in `StrictMode`. `src/App.jsx` owns all state (seed data, form state, filters). UI sections are split into sibling files that receive what they need as props, e.g. `src/Summary.jsx` takes `transactions` and computes the income/expense/balance totals itself.
+- State is held only in `useState`, in memory, so added transactions are lost on reload. Totals and the filtered list are derived from the `transactions` array on every render rather than stored.
 - A transaction looks like `{ id, description, amount, type: "income" | "expense", category, date: "YYYY-MM-DD" }`. Categories are a hard-coded array in `App.jsx`, used by both the add form and the filter.
 - Styling: global styles in `src/index.css`, component styles in `src/App.css` (plain CSS, class names referenced directly in `App.jsx`).
 
 ## Known issues (intentional, part of the course)
 
-- `amount` is stored as a string (in the seed data and from the form input), so the `reduce` totals concatenate strings instead of adding numbers.
 - The "Freelance Work" seed entry has `type: "expense"` even though its category is `salary`.
